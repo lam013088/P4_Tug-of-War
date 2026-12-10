@@ -1,0 +1,935 @@
+/* 寶可夢四年級速成拔河大賽 — 教室大觸屏 16:9 專屬樣式 */
+:root {
+  --blue-primary: #2563EB;
+  --blue-dark: #1D4ED8;
+  --blue-bg: #EFF6FF;
+  --blue-border: #93C5FD;
+  --red-primary: #DC2626;
+  --red-dark: #B91C1C;
+  --red-bg: #FEF2F2;
+  --red-border: #FCA5A5;
+  --gold: #F59E0B;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+
+  /* 24 字根四大類分色（高對比色覺友善） */
+  --grp-phil-bg: #FEF3C7;
+  --grp-phil-bd: #F59E0B;
+  --grp-phil-tx: #92400E;
+
+  --grp-stroke-bg: #E0F2FE;
+  --grp-stroke-bd: #0284C7;
+  --grp-stroke-tx: #075985;
+
+  --grp-body-bg: #FFE4E6;
+  --grp-body-bd: #E11D48;
+  --grp-body-tx: #9F1239;
+
+  --grp-shape-bg: #DCFCE7;
+  --grp-shape-bd: #16A34A;
+  --grp-shape-tx: #166534;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: #0F172A;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* 主畫面全螢幕 Grid：頂部工具列 + 上方拔河舞台 + 下方雙人答題區 */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, #0EA5E9 0%, #38BDF8 36%, #E2E8F0 36.1%, #F1F5F9 100%);
+}
+
+/* 頂部控制列 */
+.top-bar {
+  height: 54px;
+  min-height: 54px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  z-index: 30;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #FACC15, #F97316);
+  color: #0F172A;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.ctrl-select {
+  height: 36px;
+  max-width: 280px;
+  border-radius: 10px;
+  border: 2px solid #38BDF8;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.ctrl-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background: #334155;
+  border-color: #FACC15;
+}
+
+.ctrl-btn.btn-start {
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  border-color: #86EFAC;
+  color: #FFFFFF;
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+.ctrl-btn.btn-start:hover {
+  background: linear-gradient(135deg, #16A34A, #15803D);
+}
+
+.ctrl-btn.btn-stop {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  border-color: #FCA5A5;
+  color: #FFFFFF;
+}
+
+.sync-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93C5FD;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* ==================== 上半部：寶可夢拔河主舞台 ==================== */
+.arena-section {
+  position: relative;
+  flex: 0 0 38vh;
+  min-height: 230px;
+  max-height: 340px;
+  width: 100%;
+  overflow: hidden;
+  background: #0F172A url("../assets/bg/01_grass_gym.jpg") center bottom / cover no-repeat;
+  transition: background-image 0.45s ease-in-out;
+  border-bottom: 5px solid #0F172A;
+}
+
+/* 危機警報脈衝（接近勝負線時） */
+.arena-section.danger-left {
+  box-shadow: inset 24px 0 60px rgba(37, 99, 235, 0.7);
+  animation: pulseArena 0.6s ease-in-out infinite alternate;
+}
+.arena-section.danger-right {
+  box-shadow: inset -24px 0 60px rgba(220, 38, 38, 0.7);
+  animation: pulseArena 0.6s ease-in-out infinite alternate;
+}
+@keyframes pulseArena {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.08); }
+}
+
+/* 背景漂浮雲朵 */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.cloud-1 { width: 110px; height: 34px; top: 18px; left: 8%; animation: drift 32s linear infinite; }
+.cloud-2 { width: 85px; height: 26px; top: 38px; left: 72%; animation: drift 40s linear infinite reverse; }
+.cloud-3 { width: 130px; height: 38px; top: 12px; left: 42%; opacity: 0.75; animation: drift 48s linear infinite; }
+@keyframes drift {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(45px); }
+  100% { transform: translateX(0); }
+}
+
+/* 舞台頂部 HUD：左右比分 + 中央計時器 */
+.arena-hud {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.team-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 16px;
+  padding: 6px 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  min-width: 240px;
+}
+.team-hud.team-a { border: 3px solid var(--blue-primary); }
+.team-hud.team-b { border: 3px solid var(--red-primary); align-items: flex-end; text-align: right; }
+
+.team-hud-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-title {
+  font-size: 16px;
+  font-weight: 900;
+}
+.team-a .team-title { color: var(--blue-dark); }
+.team-b .team-title { color: var(--red-dark); }
+
+.team-score-num {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+.team-a .team-score-num { color: var(--blue-primary); }
+.team-b .team-score-num { color: var(--red-primary); }
+
+.team-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.student-chip {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.team-a .student-chip { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.team-b .student-chip { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+.center-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-box {
+  background: #0F172A;
+  color: #FACC15;
+  font-size: 30px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 20px;
+  border-radius: 16px;
+  border: 3px solid #FACC15;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  min-width: 124px;
+  text-align: center;
+}
+.timer-box.urgent {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #FEF08A;
+  animation: timerPulse 0.45s ease-in-out infinite alternate;
+}
+@keyframes timerPulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+.match-badge {
+  background: rgba(15, 23, 42, 0.85);
+  color: #F8FAFC;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+/* 拔河草地標線 */
+.ground-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.win-line {
+  position: absolute;
+  top: 46%;
+  bottom: 6%;
+  width: 6px;
+  border-radius: 3px;
+}
+.win-line.left-line {
+  left: 24%;
+  background: repeating-linear-gradient(180deg, #2563EB 0 12px, #FFFFFF 12px 20px);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.8);
+}
+.win-line.right-line {
+  right: 24%;
+  background: repeating-linear-gradient(180deg, #DC2626 0 12px, #FFFFFF 12px 20px);
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.8);
+}
+.center-line {
+  position: absolute;
+  top: 48%;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.9) 0 10px, transparent 10px 18px);
+}
+.line-tag {
+  position: absolute;
+  bottom: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: #FFFFFF;
+}
+.line-tag.left-tag  { left: 24%; transform: translateX(-50%); background: rgba(37, 99, 235, 0.9); }
+.line-tag.right-tag { right: 24%; transform: translateX(50%); background: rgba(220, 38, 38, 0.9); }
+
+/* 拔河動態核心舞台（繩索 + 寶可夢 + 粒子 Canvas） */
+#tugCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.tug-rig {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.poke-actor {
+  position: absolute;
+  bottom: 28px;
+  width: 175px;
+  height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: filter 0.15s ease;
+}
+
+.poke-actor.actor-left {
+  left: calc(50% - 320px);
+}
+.poke-actor.actor-right {
+  left: calc(50% + 145px);
+}
+
+.poke-sprite {
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(15, 23, 42, 0.35));
+  transform-origin: 50% 90%;
+}
+.actor-right .poke-sprite {
+  transform: scaleX(-1);
+}
+
+.poke-actor.heave-left .poke-sprite {
+  filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.95));
+}
+.poke-actor.heave-right .poke-sprite {
+  filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.95));
+}
+.poke-actor.combo-aura .poke-sprite {
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 1));
+}
+.poke-actor.slip-anim {
+  animation: slipShake 0.45s ease;
+}
+@keyframes slipShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(10px) rotate(6deg); }
+  50% { transform: translateX(-8px) rotate(-5deg); }
+  75% { transform: translateX(6px) rotate(3deg); }
+}
+
+.poke-nameplate {
+  position: absolute;
+  bottom: -4px;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.actor-left .poke-nameplate  { background: var(--blue-primary); }
+.actor-right .poke-nameplate { background: var(--red-primary); }
+
+/* 舞台進度條（紅旗位置直觀顯示） */
+.tug-meter-wrap {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 44vw);
+  height: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  z-index: 16;
+  overflow: hidden;
+  display: flex;
+}
+.tug-meter-blue {
+  height: 100%;
+  background: linear-gradient(90deg, #1D4ED8, #60A5FA);
+  width: 50%;
+  transition: width 0.12s ease-out;
+}
+.tug-meter-red {
+  height: 100%;
+  flex: 1;
+  background: linear-gradient(90deg, #F87171, #DC2626);
+}
+
+/* ==================== 下半部：左右雙人觸屏答題區 ==================== */
+.battle-floor {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: #E2E8F0;
+}
+
+.player-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 10px 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.player-panel.panel-a { border: 4px solid var(--blue-primary); background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 36%); }
+.player-panel.panel-b { border: 4px solid var(--red-primary);  background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 36%); }
+
+.player-panel.locked {
+  animation: panelShake 0.36s ease;
+}
+@keyframes panelShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* 題目顯示橫幅 */
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+  border: 2px solid #CBD5E1;
+  min-height: 88px;
+}
+
+.prompt-target-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-glyph {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "DFKai-SB", "BiauKai", "標楷體", "Noto Serif TC", serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  background: #F8FAFC;
+  border: 3px solid #94A3B8;
+  color: #0F172A;
+  flex-shrink: 0;
+}
+.panel-a .prompt-glyph { border-color: var(--blue-primary); background: #EFF6FF; }
+.panel-b .prompt-glyph { border-color: var(--red-primary);  background: #FEF2F2; }
+
+.prompt-glyph svg {
+  width: 54px;
+  height: 54px;
+}
+
+.prompt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-slot {
+  width: 48px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2.5px dashed #94A3B8;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0F172A;
+}
+.code-slot.filled {
+  border-style: solid;
+  border-color: #2563EB;
+  background: #DBEAFE;
+  color: #1E3A8A;
+}
+.panel-b .code-slot.filled {
+  border-color: #DC2626;
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.feedback-strip {
+  font-size: 14px;
+  font-weight: 800;
+  min-height: 22px;
+  color: #475569;
+}
+.feedback-strip.ok { color: #16A34A; }
+.feedback-strip.err { color: #DC2626; }
+
+.prompt-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.combo-badge {
+  font-size: 13px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #64748B;
+}
+.combo-badge.hot {
+  background: linear-gradient(135deg, #FACC15, #F97316);
+  color: #0F172A;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+}
+
+.btn-clear {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-clear:active {
+  background: #E2E8F0;
+}
+
+/* 24 字根分色大按鍵盤（6欄 × 4列，專為大觸屏設計） */
+.radical-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.rad-key {
+  border-radius: 14px;
+  border: 2.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  padding: 2px;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.14);
+  transition: background-color 0.08s ease, box-shadow 0.08s ease;
+  touch-action: manipulation;
+}
+
+.rad-key .rk-zh {
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 900;
+  line-height: 1.05;
+  pointer-events: none;
+}
+
+.rad-key .rk-en {
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 800;
+  opacity: 0.72;
+  line-height: 1;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.rad-key.grp-phil   { background: var(--grp-phil-bg);   border-color: var(--grp-phil-bd);   color: var(--grp-phil-tx); }
+.rad-key.grp-stroke { background: var(--grp-stroke-bg); border-color: var(--grp-stroke-bd); color: var(--grp-stroke-tx); }
+.rad-key.grp-body   { background: var(--grp-body-bg);   border-color: var(--grp-body-bd);   color: var(--grp-body-tx); }
+.rad-key.grp-shape  { background: var(--grp-shape-bg);  border-color: var(--grp-shape-bd);  color: var(--grp-shape-tx); }
+
+.rad-key.is-pressed {
+  filter: brightness(0.88);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.2);
+}
+
+.rad-key.is-correct-flash {
+  background: #22C55E !important;
+  border-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+
+.rad-key.is-wrong-flash {
+  background: #EF4444 !important;
+  border-color: #991B1B !important;
+  color: #FFFFFF !important;
+}
+
+/* 圖例小條 */
+.legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #475569;
+}
+.leg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* ==================== 彈窗（1-36 抽籤分隊 / 賽後結算與錯題回顧） ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 4px solid #FACC15;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 12px 20px;
+  background: #F8FAFC;
+  border-top: 2px solid #E2E8F0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #F8FAFC;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #E2E8F0;
+}
+
+.setting-row label {
+  font-weight: 800;
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+}
+
+.num-cell {
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F172A;
+  cursor: pointer;
+}
+.num-cell.absent {
+  background: #F1F5F9;
+  color: #94A3B8;
+  border-color: #E2E8F0;
+  text-decoration: line-through;
+}
+.num-cell.played {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+.num-cell.team-a-picked {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+.num-cell.team-b-picked {
+  background: #DC2626;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+
+.drawn-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.drawn-box {
+  padding: 12px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+.drawn-box.box-a { background: #EFF6FF; border: 2px solid #2563EB; color: #1E3A8A; }
+.drawn-box.box-b { background: #FEF2F2; border: 2px solid #DC2626; color: #991B1B; }
+
+.big-btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.big-btn.primary { background: #2563EB; color: #FFFFFF; }
+.big-btn.success { background: #16A34A; color: #FFFFFF; }
+.big-btn.warning { background: #F59E0B; color: #0F172A; }
+.big-btn.neutral { background: #E2E8F0; color: #1E293B; }
+
+/* 結算畫面與錯題表格 */
+.winner-banner {
+  text-align: center;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  border: 3px solid #F59E0B;
+}
+.winner-banner img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+.winner-title {
+  font-size: 28px;
+  font-weight: 900;
+  margin: 4px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat-card {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.stat-card.a { background: #EFF6FF; border: 2px solid #93C5FD; }
+.stat-card.b { background: #FEF2F2; border: 2px solid #FCA5A5; }
+
+.mistake-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mistake-pill {
+  background: #FFF7ED;
+  border: 2px solid #FDBA74;
+  border-radius: 12px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+}
+.mistake-pill .m-char {
+  font-family: "DFKai-SB", "BiauKai", "標楷體", serif;
+  font-size: 24px;
+  color: #0F172A;
+}
+.mistake-pill .m-code {
+  color: #C2410C;
+  font-size: 15px;
+}
+
+/* 開局倒數遮罩 */
+.countdown-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  pointer-events: none;
+}
+.countdown-overlay.hidden { display: none; }
+.countdown-num {
+  font-size: 140px;
+  font-weight: 900;
+  color: #FACC15;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  animation: countPop 0.7s ease-out;
+}
+@keyframes countPop {
+  0%   { transform: scale(1.8); opacity: 0; }
+  60%  { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}

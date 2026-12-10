@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>寶可夢四年級速成拔河大賽 — 教室觸屏互動版</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部老師控場列 -->
+    <header class="top-bar">
+      <div class="brand-box">
+        <span>⚡ 寶可夢速成拔河大賽</span>
+        <span class="brand-badge">P4 觸屏版</span>
+      </div>
+
+      <div class="toolbar-controls">
+        <select id="modeSelect" class="ctrl-select" title="選擇題型或周次功課"></select>
+        <button id="btnOpenSetup" type="button" class="ctrl-btn">🎲 1-36抽籤與規則</button>
+        <button id="btnSwapPoke" type="button" class="ctrl-btn">🔄 換寶可夢</button>
+        <button id="btnStart" type="button" class="ctrl-btn btn-start">▶ 開始拔河</button>
+        <button id="btnSound" type="button" class="ctrl-btn">🔇 靜音</button>
+        <button id="btnFullscreen" type="button" class="ctrl-btn">⛶ 全螢幕</button>
+      </div>
+    </header>
+
+    <!-- 上半部：全班可視寶可夢拔河動態舞台 -->
+    <section id="arenaSection" class="arena-section">
+
+      <!-- 左右比分、學號與中央計時器 -->
+      <div class="arena-hud">
+        <div class="team-hud team-a">
+          <div class="team-hud-row">
+            <span class="team-title">🔵 A 隊（藍方）</span>
+            <span id="scoreA" class="team-score-num">0</span>
+          </div>
+          <div id="rosterA" class="team-roster"></div>
+        </div>
+
+        <div class="center-hud">
+          <div id="timerBox" class="timer-box">01:00</div>
+          <div id="matchBadge" class="match-badge">皮卡丘 VS 伊布</div>
+        </div>
+
+        <div class="team-hud team-b">
+          <div class="team-hud-row">
+            <span id="scoreB" class="team-score-num">0</span>
+            <span class="team-title">🔴 B 隊（紅方）</span>
+          </div>
+          <div id="rosterB" class="team-roster"></div>
+        </div>
+      </div>
+
+      <!-- 終點線與中線 -->
+      <div class="ground-lines">
+        <div class="win-line left-line"></div>
+        <div class="center-line"></div>
+        <div class="win-line right-line"></div>
+        <span class="line-tag left-tag">A 隊完勝線</span>
+        <span class="line-tag right-tag">B 隊完勝線</span>
+      </div>
+
+      <!-- 動態繩索與粒子 Canvas -->
+      <canvas id="tugCanvas"></canvas>
+
+      <!-- 寶可夢角色動態組件 -->
+      <div id="tugRig" class="tug-rig">
+        <div id="actorLeft" class="poke-actor actor-left">
+          <img id="spriteLeft" class="poke-sprite" src="assets/pokemon/01_pikachu.gif" alt="皮卡丘" />
+          <span id="nameLeft" class="poke-nameplate">皮卡丘</span>
+        </div>
+        <div id="actorRight" class="poke-actor actor-right">
+          <img id="spriteRight" class="poke-sprite" src="assets/pokemon/02_eevee.gif" alt="伊布" />
+          <span id="nameRight" class="poke-nameplate">伊布</span>
+        </div>
+      </div>
+
+      <!-- 拔河拉鋸進度條 -->
+      <div class="tug-meter-wrap">
+        <div id="tugMeterBlue" class="tug-meter-blue"></div>
+        <div class="tug-meter-red"></div>
+      </div>
+    </section>
+
+    <!-- 下半部：雙人獨立多點觸控 24 字根分色大按鍵盤 -->
+    <main class="battle-floor">
+      <!-- 左方 A 隊（藍方） -->
+      <div id="panelA" class="player-panel panel-a">
+        <div class="prompt-bar">
+          <div class="prompt-target-box">
+            <div id="promptGlyphA" class="prompt-glyph">藍</div>
+            <div class="prompt-meta">
+              <div id="slotsA" class="input-slots"></div>
+              <div id="feedbackA" class="feedback-strip">請點擊上方「▶ 開始拔河」</div>
+            </div>
+          </div>
+          <div class="prompt-actions">
+            <span id="comboA" class="combo-badge">準備發力</span>
+            <button id="btnClearA" type="button" class="btn-clear">⌫ 清除重按</button>
+          </div>
+        </div>
+        <div id="keyboardA" class="radical-grid"></div>
+        <div class="legend-bar">
+          <span><i class="leg-dot" style="background:#F59E0B"></i>哲理類</span>
+          <span><i class="leg-dot" style="background:#0284C7"></i>筆畫類</span>
+          <span><i class="leg-dot" style="background:#E11D48"></i>人身類</span>
+          <span><i class="leg-dot" style="background:#16A34A"></i>字形類</span>
+        </div>
+      </div>
+
+      <!-- 右方 B 隊（紅方） -->
+      <div id="panelB" class="player-panel panel-b">
+        <div class="prompt-bar">
+          <div class="prompt-target-box">
+            <div id="promptGlyphB" class="prompt-glyph">紅</div>
+            <div class="prompt-meta">
+              <div id="slotsB" class="input-slots"></div>
+              <div id="feedbackB" class="feedback-strip">請點擊上方「▶ 開始拔河」</div>
+            </div>
+          </div>
+          <div class="prompt-actions">
+            <span id="comboB" class="combo-badge">準備發力</span>
+            <button id="btnClearB" type="button" class="btn-clear">⌫ 清除重按</button>
+          </div>
+        </div>
+        <div id="keyboardB" class="radical-grid"></div>
+        <div class="legend-bar">
+          <span><i class="leg-dot" style="background:#F59E0B"></i>哲理類</span>
+          <span><i class="leg-dot" style="background:#0284C7"></i>筆畫類</span>
+          <span><i class="leg-dot" style="background:#E11D48"></i>人身類</span>
+          <span><i class="leg-dot" style="background:#16A34A"></i>字形類</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 3-2-1 開局倒數遮罩 -->
+  <div id="countdownOverlay" class="countdown-overlay hidden">
+    <div id="countdownNum" class="countdown-num">3</div>
+  </div>
+
+  <!-- 1-36 學號抽籤與規則設定彈窗 -->
+  <div id="setupModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎲 1–36 學號隨機分隊抽籤與比賽設定</h2>
+        <button id="btnCloseSetup" type="button" class="ctrl-btn">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label>每隊人數：</label>
+          <select id="teamSizeSelect" class="ctrl-select" style="width:120px;">
+            <option value="1">1 vs 1</option>
+            <option value="2" selected>2 vs 2</option>
+            <option value="3">3 vs 3</option>
+            <option value="4">4 vs 4</option>
+            <option value="5">5 vs 5</option>
+            <option value="6">6 vs 6</option>
+          </select>
+
+          <label>限時：</label>
+          <select id="durationSelect" class="ctrl-select" style="width:110px;">
+            <option value="45">45 秒</option>
+            <option value="60" selected>60 秒</option>
+            <option value="90">90 秒</option>
+          </select>
+
+          <label>完勝格數：</label>
+          <select id="winStepsSelect" class="ctrl-select" style="width:110px;">
+            <option value="5">淨勝 5 格</option>
+            <option value="7" selected>淨勝 7 格</option>
+            <option value="10">淨勝 10 格</option>
+          </select>
+
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="chkNoRepeat" type="checkbox" checked style="width:18px;height:18px;" />
+            全班輪抽不重複
+          </label>
+        </div>
+
+        <div class="drawn-preview">
+          <div id="drawnBoxA" class="drawn-box box-a"></div>
+          <div id="drawnBoxB" class="drawn-box box-b"></div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:6px;">
+            點選下方學號可標記「請假排除」（灰色刪除線）；黃底表示本節已上場，多人模式由隊員自行輪流接力：
+          </div>
+          <div id="numGrid" class="num-grid"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnResetPlayed" type="button" class="big-btn neutral">重置輪抽紀錄</button>
+        <button id="btnDrawNow" type="button" class="big-btn warning">🎲 立即重抽學號</button>
+        <button id="btnSetupStart" type="button" class="big-btn success">▶ 套用並開始拔河</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 賽後結算與錯題回顧彈窗 -->
+  <div id="resultModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏆 本局拔河賽果與錯題講評</h2>
+        <button id="btnCloseResult" type="button" class="ctrl-btn">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="winner-banner">
+          <img id="winPokeImg" src="assets/pokemon/01_pikachu.gif" alt="勝方寶可夢" />
+          <div id="winTitle" class="winner-title">🔵 A 隊獲勝！</div>
+          <div id="winSub" style="font-size:15px;font-weight:800;color:#475569;"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div id="statCardA" class="stat-card a"></div>
+          <div id="statCardB" class="stat-card b"></div>
+        </div>
+
+        <div>
+          <div style="font-size:15px;font-weight:900;color:#0F172A;margin-bottom:8px;">
+            📝 本局錯題即時回顧（標準 24 倉頡字根速成碼）
+          </div>
+          <div id="mistakeList" class="mistake-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnRematch" type="button" class="big-btn neutral">🔁 原班人馬再戰一局</button>
+        <button id="btnNextRound" type="button" class="big-btn primary">🎲 換寶可夢＋抽下一組學號開戰</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/radicals.js"></script>
+  <script src="js/wordbank.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
