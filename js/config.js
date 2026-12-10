@@ -1,6 +1,6 @@
 // 四年級寶可夢速成拔河大賽 — 全域設定檔（GitHub Pages 公開零個資版）
 window.TUG_CONFIG = {
-  APP_VERSION: "v1.2.0",
+  APP_VERSION: "v1.2.3",
   // 沿用現有打字遊戲官方 GAS 字庫微服務（優先雲端 SSOT 同步）
   WORD_BANK_URL: "https://script.google.com/macros/s/AKfycbydQR_lU2tNwhlDkhwpkD6cXZ43n6W2GxH6nwL0fVvUa8DdDaGXnq31xaHi-WJRZNMVsQ/exec",
   WORD_BANK_SHEET_ID: "1ESOrrSeYCTfqV1VG4RoBPgcoVaHTzfKu435EpP2X-6o",
@@ -10,6 +10,7 @@ window.TUG_CONFIG = {
   DEFAULT_WIN_STEPS: 7,
   DEFAULT_TEAM_SIZE: 2,
   WRONG_LOCK_MS: 800,
+  REVEAL_ANSWER_AFTER_WRONG: 3,
   COMBO_THRESHOLD: 3,
   COMBO_MULTIPLIER: 1.5,
 

@@ -8,7 +8,7 @@ window.RADICAL_GROUPS = [
         { id: "B_rou", label: "月", tip: "一撇配橫折鉤、裡面兩橫「月」（如：明、有、朋）", svg: '<path d="M9 5 V15 Q9 21 6 24 M9 5 H19 V23 L16 20 M9 11 H19 M9 16 H19" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' },
         { id: "B_jiong", label: "冂", tip: "月外框（撇、橫折鉤，無中橫，如：同、內、骨）", svg: '<path d="M7 6 V16 Q7 21 5 23 M7 6 H21 V23 L18 20" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' },
         { id: "B_mi", label: "冖", tip: "冧宮頭／禿寶蓋（點、橫鉤，如：軍、寫、冠）", svg: '<path d="M7 10 L5 16 M7 11 H23 L19 16" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
-        { id: "B_gu", label: "冎框", tip: "「月」外框內含重影（如：骨、窩、體、滑）", svg: '<path d="M7 6 V22 M7 6 H21 V22 M12 12 V22 M12 12 H21" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' },
+        { id: "B_gu", label: "冂(寬框)", tip: "「月」寬扁外框（如：骨、冎、同）", svg: '<path d="M6 9 V21 M6 9 H22 V21" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
         { id: "B_xi", label: "斜月(兩點)", tip: "傾斜的「月」字，內有兩點（如：然、炙、祭）", svg: '<path d="M13 4 Q10 10 5 15 M12 7 H21 Q17 16 8 24 M11 11 L15 13 M9 15 L13 17" fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' },
         { id: "B_zhao", label: "爫", tip: "爪字頭（平撇下有兩點一撇，如：愛、受、採）", svg: '<path d="M21 6 Q14 8 7 9 M8 14 L10 19 M14 13 L15 18 M21 12 L18 19" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' }
       ]},
@@ -20,8 +20,8 @@ window.RADICAL_GROUPS = [
       ]},
       { cat: "哲理類", key: "D", ch: "木", hint: "十字交叉配撇捺，或去撇捺的豎鉤／橫轉形", shapes: [
         { id: "D_mu", label: "木", tip: "一橫一豎加撇捺「木」（如：李、林）", svg: '<path d="M5 11 H23 M14 4 V24 M14 11 L6 21 M14 11 L22 21" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' },
-        { id: "D_cun", label: "寸(無點)", tip: "「木」去撇捺，橫配豎鉤（無點，如：子、于）", svg: '<path d="M5 10 H23 M17 4 V23 L14 20" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' },
-        { id: "D_cai", label: "橫轉木", tip: "橫豎鉤逆時針轉九十度（如：也、他、地、皮）", svg: '<path d="M10 6 L10 22 M6 14 L20 11 L19 20 L16 18" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' }
+        { id: "D_cun", label: "寸(無點)", tip: "「木」去撇捺，橫配豎鉤（無點，如：子、于）", svg: '<path d="M5 10.5 H23 M15.5 4 V23 L12 20" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
+        { id: "D_cai", label: "橫轉木", tip: "橫豎鉤逆時針轉九十度（如：也、他、地、皮）", svg: '<path d="M12 5 V23 M5 15 L22 13.5 L18.5 18" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' }
       ]},
       { cat: "哲理類", key: "E", ch: "水", hint: "左邊三點水「氵」、水底「氺」或「又」", shapes: [
         { id: "E_sandian", label: "氵", tip: "左邊三點水「氵」（如：沒、法、活）", svg: '<path d="M10 6 L14 9 M8 13 L13 15 M9 23 L14 18" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>' },
@@ -76,7 +76,7 @@ window.RADICAL_GROUPS = [
         { id: "N_gou", label: "亅", tip: "一豎帶勾「亅」（如：子、了、小）", svg: '<path d="M15 4 V22 L10 19" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>' },
         { id: "N_yi", label: "乙", tip: "橫折彎鉤「乙」（如：吃、幾、九）", svg: '<path d="M6 7 H19 L9 18 Q9 22 18 22 L22 18" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>' },
         { id: "N_henggou", label: "乛", tip: "橫勾「乛」（如：寫、了、軍）", svg: '<path d="M6 10 H21 L17 17" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>' },
-        { id: "N_zhe", label: "𠃌", tip: "橫折鉤「𠃌」（如：免、多、名）", svg: '<path d="M7 7 H19 L17 21 L14 18" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>' },
+        { id: "N_zhe", label: "ク", tip: "撇配橫撇「ク」（如：免、多、名）", svg: '<path d="M13 4.5 L6.5 14.5 M11 9.5 H21.5 Q16.5 17 8 23.5" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
         { id: "N_feng", label: "⺄", tip: "橫斜彎鉤「⺄」（如：風、沒、氣）", svg: '<path d="M6 8 H16 Q16 19 22 22 L24 18" fill="none" stroke="#1E293B" stroke-width="2.3" stroke-linecap="round"/>' }
       ]},
       { cat: "人身類", key: "O", ch: "人", hint: "單人旁「亻」、人字頭「𠆢」或撇捺「人」", shapes: [
@@ -118,11 +118,11 @@ window.RADICAL_GROUPS = [
         { id: "T_bing", label: "䒑", tip: "兩點一橫「䒑」（如：前、並、差）", svg: '<path d="M9 7 L11 13 M19 7 L17 13 M4 17 H24" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>' },
         { id: "T_gong", label: "廾", tip: "一橫兩腳「廾」（如：開、升、典）", svg: '<path d="M4 12 H24 M10 6 V17 Q10 21 6 23 M18 6 V23" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' }
       ]},
-      { cat: "字形類", key: "U", ch: "山", hint: "上面開口的盒子「凵」、豎折「乚」或「山」", shapes: [
+      { cat: "字形類", key: "U", ch: "山", hint: "上面開口的盒子「凵」、豎彎鉤「乚」、「屮」或「山」", shapes: [
         { id: "U_shan", label: "山", tip: "山峰形「山」（如：山、仙、歲）", svg: '<path d="M14 5 V21 M6 10 V21 H22 V10" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
         { id: "U_kan", label: "凵", tip: "上邊開口的框「凵」（如：出、凶、畫）", svg: '<path d="M6 7 V21 H22 V7" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
-        { id: "U_shuzhe", label: "乚(己)", tip: "豎折／豎彎鉤「乚」（如：亮、說、己）", svg: '<path d="M9 6 V20 H22" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
-        { id: "U_che", label: "屮", tip: "小山配一豎「屮」（如：逆、塑）", svg: '<path d="M7 9 V16 H21 V9 M14 5 V23" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' }
+        { id: "U_shuzhe", label: "乚(豎彎鉤)", tip: "圓角帶上鉤的豎彎鉤「乚」（如：亮、說、己、巴）", svg: '<path d="M7.5 6 V17 Q7.5 22 13 22 H19.5 Q22 22 23 16" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+        { id: "U_che", label: "屮", tip: "小山配一豎撇「屮」（如：逆、塑、出）", svg: '<path d="M7 9 V16 H21 V9 M15 4 V16 Q15 21 11 24" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' }
       ]},
       { cat: "字形類", key: "V", ch: "女", hint: "女、撇折「ㄥ」、豎折「∟」、豎提「レ」、斜鉤「㇂」、衣底「𧘇」", shapes: [
         { id: "V_nv", label: "女", tip: "「女」字原形（如：好、她、姐）", svg: '<path d="M12 5 L8 16 L20 22 M19 10 Q16 19 6 23 M4 11 H24" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>' },

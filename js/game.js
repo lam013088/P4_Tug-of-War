@@ -236,8 +236,8 @@
 
     // 雙方玩家狀態
     players: {
-      A: { score: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, q: null, input: "", lockedUntil: 0, bag: [] },
-      B: { score: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, q: null, input: "", lockedUntil: 0, bag: [] }
+      A: { score: 0, correct: 0, wrong: 0, wrongStreak: 0, combo: 0, maxCombo: 0, q: null, input: "", lockedUntil: 0, bag: [] },
+      B: { score: 0, correct: 0, wrong: 0, wrongStreak: 0, combo: 0, maxCombo: 0, q: null, input: "", lockedUntil: 0, bag: [] }
     },
     mistakes: new Map(), // key -> { label, code, radicals, count }
     timerInterval: null,
@@ -293,6 +293,7 @@
     }
     p.q = p.bag.pop() || null;
     p.input = "";
+    p.wrongStreak = 0;
     renderPlayerPrompt(side);
   }
 
@@ -408,8 +409,9 @@
 
       nextQuestion(side);
     } else {
-      // 答錯：防盲按鎖定 0.8s + 顯示正確字根
+      // 答錯：防盲按鎖定 0.8s，同題連續答錯 3 次才顯示正確答案
       p.wrong++;
+      p.wrongStreak = (p.wrongStreak || 0) + 1;
       p.combo = 0;
       p.lockedUntil = now + CFG.WRONG_LOCK_MS;
       p.input = "";
@@ -430,7 +432,12 @@
       void actor.offsetWidth;
       actor.classList.add("slip-anim");
 
-      setFeedback(side, `❌ 正確答案：${p.q.answerRadicals} (${p.q.answerCode})`, "err");
+      const revealLimit = CFG.REVEAL_ANSWER_AFTER_WRONG || 3;
+      if (p.wrongStreak >= revealLimit) {
+        setFeedback(side, `❌ 正確答案：${p.q.answerRadicals} (${p.q.answerCode})`, "err");
+      } else {
+        setFeedback(side, `❌ 再想想！（已錯 ${p.wrongStreak}/${revealLimit} 次）`, "err");
+      }
 
       // 記錄本局錯題供賽後講評
       const mKey = p.q.kind === "aux" ? `aux_${p.q.shapeId}` : `char_${p.q.char}`;
@@ -828,7 +835,7 @@
     state.mistakes.clear();
     ["A", "B"].forEach(side => {
       state.players[side] = {
-        score: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0,
+        score: 0, correct: 0, wrong: 0, wrongStreak: 0, combo: 0, maxCombo: 0,
         q: null, input: "", lockedUntil: 0, bag: shuffle(state.pool)
       };
       setFeedback(side, "準備開始！", "");
